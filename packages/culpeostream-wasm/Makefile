@@ -8,11 +8,17 @@
 # Targets:
 #   wasm   — compile culpeo_parser.c → dist/culpeo_parser.{js,wasm}
 #   clean  — remove build artefacts
+#
+# NOTE: cpp-src/ contains a vendored copy of the C API sources from
+# culpeo-labs/culpeostream-cpp (libculpeo-message). To update, copy:
+#   libculpeo-message/src/message.cpp
+#   libculpeo-message/src/c_api.cpp
+#   libculpeo-message/include/culpeo/ (headers)
 
 EMCC        := em++
-CPP_ROOT    := ../../../../cpp
-LIB_SRC     := $(CPP_ROOT)/libculpeo-message/src
-LIB_INC     := $(CPP_ROOT)/libculpeo-message/include
+CPP_ROOT    := ./cpp-src
+LIB_SRC     := $(CPP_ROOT)
+LIB_INC     := $(CPP_ROOT)
 SRC         := $(LIB_SRC)/message.cpp $(LIB_SRC)/c_api.cpp
 OUT_JS      := dist/culpeo_parser.js
 OUT_WASM    := dist/culpeo_parser.wasm
